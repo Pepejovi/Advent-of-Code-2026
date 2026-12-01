@@ -56,6 +56,6 @@ namespace Day1
 };
 
 int main(int, char**){
-    std::ifstream stream { "input_day1.txt" };
+    std::ifstream stream { "res/input_day1.txt" };
     std::cout << "Day 1: Part 1: " << Day1::Part1::solution(stream) << ", Part 2: " << Day1::Part2::solution(stream) << std::endl;
 }
