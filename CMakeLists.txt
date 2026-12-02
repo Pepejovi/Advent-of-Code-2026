@@ -1,14 +1,13 @@
 cmake_minimum_required(VERSION 3.10.0)
 project(aoc-2026 VERSION 0.1.0 LANGUAGES C CXX)
 
-add_executable(aoc-2026 main.cpp)
+add_executable(day-one one.cpp)
+add_executable(day-two two.cpp)
 
-set(destination "${CMAKE_CURRENT_BINARY_DIR}/res")
-add_custom_command(
-    TARGET ${PROJECT_NAME} POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E create_symlink ${CMAKE_SOURCE_DIR}/res ${destination}
-    # DEPENDS ${destination}
-)
+get_property(targets DIRECTORY PROPERTY BUILDSYSTEM_TARGETS)
+foreach(t ${targets})
+    target_compile_definitions(${t} PRIVATE RES_DIR="${CMAKE_SOURCE_DIR}/res/")
+endforeach()
 
 include(CTest)
 enable_testing()
